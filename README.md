@@ -103,8 +103,6 @@ docker compose down
 
 ## Demo Screenshots
 
-> **How to add your screenshots:** Capture screenshots of the running app and save them into `docs/screenshots/` using the exact filenames below so GitHub renders them automatically.
-
 | Authentication (`/login`) | 3-Step Guided Wizard (`/`) |
 | :---: | :---: |
 | ![SleepSense Login Screen](docs/screenshots/login.png) | ![SleepSense 3-Step Predictor Wizard](docs/screenshots/wizard.png) |
