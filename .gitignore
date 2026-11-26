@@ -1,0 +1,51 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+env/
+backend/.venv/
+backend/venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node & Vite frontend build outputs
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment & secrets
+.env
+.env.*
+backend/.env
+frontend/.env
+!.env.example
+
+# Local SQLite runtime database (auto-initialized on startup)
+*.db
+*.sqlite
+*.sqlite3
+backend/sleepsense.db
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Keep exported ML model artifacts tracked so the project works out of the box
+!backend/ml/**/*.joblib
+!backend/ml/**/model_metadata.json

@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #F5F3EE;
+  --color-surface: #FFFFFF;
+  --color-sand: #EFECE6;
+  --color-border-warm: #E2DFD7;
+  --color-border-input: #D5D0C5;
+
+  --color-night: #132226;
+  --color-night-subtle: #1D3238;
+
+  --color-teal-brand: #1B5E63;
+  --color-teal-hover: #14494D;
+  --color-teal-soft: #E6F1F1;
+  --color-teal-border: #B7D4D6;
+
+  --color-sage: #247A5B;
+  --color-sage-bright: #5EC9A2;
+  --color-sage-soft: #E6F4EE;
+
+  --color-amber-warn: #C07321;
+  --color-amber-soft: #FDF3E4;
+
+  --color-coral-neg: #B93E32;
+  --color-coral-soft: #FDECEB;
+
+  --color-stage-deep: #1B5E63;
+  --color-stage-rem: #C77B58;
+  --color-stage-light: #6E9EB0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5F3EE;
+    color: #1A2426;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 0.6;
+  }
+}
+
+.shadow-card {
+  box-shadow: 0 4px 16px rgba(19, 34, 38, 0.05), 0 1px 3px rgba(19, 34, 38, 0.03);
+}
+
+.shadow-cta {
+  box-shadow: 0 6px 16px rgba(27, 94, 99, 0.24);
+}
