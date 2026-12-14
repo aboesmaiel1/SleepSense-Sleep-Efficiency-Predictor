@@ -32,6 +32,7 @@ Trained on **370 cleaned sleep profiles** using a tuned **`RandomForestRegressor
 | **Database** | `SQLite` + `SQLAlchemy 2.0` ORM (PostgreSQL-ready via `DATABASE_URL`) |
 | **Frontend** | `React 19`, `Vite 6`, `Tailwind CSS v4`, `React Router v7`, `lucide-react` |
 | **Containerization** | `Docker`, multi-stage `Nginx` frontend build, `Docker Compose` |
+| **Cloud Deployment** | `Azure Container Apps` (Consumption Plan), unified `Dockerfile.azure`, PowerShell lifecycle scripts |
 
 ---
 
@@ -101,6 +102,25 @@ docker compose down
 
 ---
 
+### Option 3: Deploy on Azure (Presentation-Only / Low Cost)
+
+For live demos on an Azure subscription (such as Azure for Students) without leaving idle resources running:
+
+```powershell
+# Spin up single-container app on Azure Container Apps (Consumption Plan)
+.\scripts\azure-up.ps1
+
+# Optional: scale to zero between demo sessions
+.\scripts\azure-scale-zero.ps1
+
+# Delete the entire resource group after presenting ($0.00 ongoing cost)
+.\scripts\azure-down.ps1
+```
+
+See the **[Azure Deployment Guide](docs/AZURE_DEPLOYMENT.md)** for full setup, budget alerts, and troubleshooting.
+
+---
+
 ## Demo Screenshots
 
 | Authentication (`/login`) | 3-Step Guided Wizard (`/`) |
@@ -120,11 +140,18 @@ docker compose down
 ├── Sleep_Efficiency.csv                              # Raw dataset used for training
 ├── forecast-sleep-efficiency-using-random-forest.ipynb # Original EDA & model notebook
 ├── docker-compose.yml                                # Multi-service Docker Compose setup
+├── Dockerfile.azure                                  # Unified single-container build (React + FastAPI) for Azure
+├── .dockerignore                                     # Root Docker ignore rules for Dockerfile.azure
 ├── .gitignore                                        # Git ignore rules (keeps .joblib artifacts)
 ├── README.md                                         # Project overview & setup guide
+├── scripts/
+│   ├── azure-up.ps1                                  # One-command Azure Container Apps spin-up
+│   ├── azure-scale-zero.ps1                          # Scale Container App to zero replicas when idle
+│   └── azure-down.ps1                                # Full Azure resource group teardown
 ├── docs/
 │   ├── ARCHITECTURE.md                               # System architecture, ML pipeline & ERD
 │   ├── API_DOCS.md                                   # Complete REST API reference
+│   ├── AZURE_DEPLOYMENT.md                           # Presentation-only Azure deployment runbook
 │   ├── USER_GUIDE.md                                 # Step-by-step end-user manual
 │   └── screenshots/                                  # Drop demo screenshots here
 ├── backend/
@@ -132,7 +159,7 @@ docker compose down
 │   ├── requirements.txt                              # Python dependencies
 │   ├── config.py                                     # Environment-driven app settings
 │   ├── database.py                                   # SQLAlchemy engine & session setup
-│   ├── main.py                                       # FastAPI app, CORS, lifespan & health
+│   ├── main.py                                       # FastAPI app, CORS, lifespan, health & optional SPA serving
 │   ├── train_and_export.py                           # Reproducible training & joblib export
 │   ├── ml/
 │   │   ├── predictor.py                              # Strict 13-feature inference & explainability
@@ -174,6 +201,7 @@ docker compose down
 
 - **[System Architecture & Database ERD](docs/ARCHITECTURE.md)** — End-to-end data flow, ML pipeline, and relational database schema.
 - **[REST API Reference](docs/API_DOCS.md)** — All `/api/auth` and `/api/predictions` endpoints, validation rules, and JSON payloads.
+- **[Azure Deployment Guide](docs/AZURE_DEPLOYMENT.md)** — Single-container presentation-only Azure deployment & teardown guide.
 - **[User Guide](docs/USER_GUIDE.md)** — How to navigate the wizard, enter sleep stages, and interpret efficiency scores and tips.
 
 ---
@@ -182,9 +210,9 @@ docker compose down
 
 | Name | Role |
 |---|---|
-| *Add Team Member 1* | Machine Learning & Data Science |
-| *Add Team Member 2* | Backend & Database Engineering |
-| *Add Team Member 3* | Frontend & UI/UX Design |
+| Ahmed Salem | Machine Learning & Data Science |
+| Ahmed Elwihidy | Backend & Database Engineering |
+| Ahmed Ayman | Frontend & UI/UX Design |
 
 ---
 
