@@ -40,6 +40,8 @@ class Settings:
         os.getenv("ML_ARTIFACTS_DIR", str(BACKEND_DIR / "ml" / "artifacts"))
     )
 
+    FRONTEND_DIST_DIR: str = os.getenv("FRONTEND_DIST_DIR", "").strip()
+
     GOOGLE_OAUTH_CLIENT_ID: str = os.getenv("GOOGLE_OAUTH_CLIENT_ID", "")
     APPLE_OAUTH_CLIENT_ID: str = os.getenv("APPLE_OAUTH_CLIENT_ID", "")
 

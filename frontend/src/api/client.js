@@ -1,5 +1,6 @@
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000'
+).replace(/\/+$/, '')
 
 const TOKEN_STORAGE_KEY = 'sleepsense_access_token'
 const REMEMBER_STORAGE_KEY = 'sleepsense_remember'
@@ -69,7 +70,9 @@ async function request(path, { method = 'GET', body, token } = {}) {
     })
   } catch {
     throw new Error(
-      'Unable to reach the SleepSense backend server. Make sure FastAPI is running on http://127.0.0.1:8000.'
+      API_BASE_URL
+        ? `Unable to reach the SleepSense backend server at ${API_BASE_URL}.`
+        : 'Unable to reach the SleepSense backend server. Please wait a moment and try again.'
     )
   }
 
