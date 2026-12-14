@@ -7,6 +7,10 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-1B5E63?style=flat-square&logo=tailwindcss&logoColor=white)
 ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-SQLite%20%2F%20PostgreSQL-4B5659?style=flat-square)
 ![Docker](https://img.shields.io/badge/Docker-Compose%20Ready-132226?style=flat-square&logo=docker&logoColor=white)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Azure%20Container%20Apps-247A5B?style=flat-square&logo=microsoftazure&logoColor=white)](https://sleepsense-demo.blueflower-3cbdf062.swedencentral.azurecontainerapps.io/)
+
+> **🚀 Live Demo (Azure Container Apps):** [https://sleepsense-demo.blueflower-3cbdf062.swedencentral.azurecontainerapps.io/](https://sleepsense-demo.blueflower-3cbdf062.swedencentral.azurecontainerapps.io/)  
+> **📘 Interactive Swagger API Docs:** [https://sleepsense-demo.blueflower-3cbdf062.swedencentral.azurecontainerapps.io/docs](https://sleepsense-demo.blueflower-3cbdf062.swedencentral.azurecontainerapps.io/docs)
 
 **SleepSense** is a full-stack machine learning web application that predicts personal **sleep efficiency** (0%–100%) from 13 demographic, sleep schedule, sleep stage, and lifestyle habit features.
 
@@ -153,7 +157,7 @@ See the **[Azure Deployment Guide](docs/AZURE_DEPLOYMENT.md)** for full setup, b
 │   ├── API_DOCS.md                                   # Complete REST API reference
 │   ├── AZURE_DEPLOYMENT.md                           # Presentation-only Azure deployment runbook
 │   ├── USER_GUIDE.md                                 # Step-by-step end-user manual
-│   └── screenshots/                                  # Drop demo screenshots here
+│   └── screenshots/                                  # Application demo screenshots
 ├── backend/
 │   ├── Dockerfile                                    # Python 3.11-slim FastAPI container
 │   ├── requirements.txt                              # Python dependencies
